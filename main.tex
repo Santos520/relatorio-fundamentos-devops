@@ -1,0 +1,98 @@
+
+\documentclass[12pt,a4paper]{article}
+
+% Pacotes
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brasileiro]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+% Configurações
+\geometry{a4paper, margin=2.5cm}
+\onehalfspacing
+\graphicspath{{imagens/}}
+
+% Dados do relatório
+\newcommand{\instituicao}{Centro Universitário Senac}
+\newcommand{\campus}{Pelotas}
+\newcommand{\curso}{Análise e Desenvolvimento de Sistemas}
+\newcommand{\disciplina}{Fundamentos de DevOps}
+\newcommand{\professor}{Augusto da Rosa Muniz}
+\newcommand{\aluno}{Matheus Souza dos Santos}
+\newcommand{\turma}{Manhã}
+\newcommand{\titulo}{Relatório das Atividades Práticas de Fundamentos de DevOps}
+\newcommand{\cidade}{Pelotas}
+\newcommand{\ano}{2026}
+
+\begin{document}
+
+% Capa
+\begin{titlepage}
+    \centering
+    {\large \instituicao}\\
+    {\large Campus \campus}\\[2cm]
+
+    {\large \curso}\\[2cm]
+
+    {\Large \textbf{\titulo}}\\[2cm]
+
+    \textbf{Aluno:} \aluno\\
+    \textbf{Turma:} \turma\\
+    \textbf{Disciplina:} \disciplina\\
+    \textbf{Professor:} \professor\\[3cm]
+
+    \vfill
+    {\cidade}\\
+    {\ano}
+\end{titlepage}
+
+% Sumário
+\tableofcontents
+\newpage
+
+% Seções do relatório
+\input{secoes/01-introducao}
+\input{secoes/02-objetivos}
+\input{secoes/03-descricao-atividades}
+\input{secoes/04-resultados}
+\input{secoes/05-dificuldades-solucoes}
+\input{secoes/06-consideracoes-finais}
+
+% Referências
+\renewcommand{\refname}{Referências}
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{Referências}
+
+\bibitem{vagrant}
+HashiCorp. \textbf{Vagrant Documentation}.
+Disponível em: \url{https://developer.hashicorp.com/vagrant/docs}.
+Acesso em: 9 dez. 2026.
+
+\bibitem{git}
+Git. \textbf{Git Documentation}.
+Disponível em: \url{https://git-scm.com/doc}.
+Acesso em: 9 dez. 2026.
+
+\bibitem{ansible}
+Red Hat. \textbf{Ansible Documentation}.
+Disponível em: \url{https://docs.ansible.com/}.
+Acesso em: 9 dez. 2026.
+
+\bibitem{sonarqube}
+SonarSource. \textbf{SonarQube Documentation}.
+Disponível em: \url{https://docs.sonarsource.com/sonarqube-server/}.
+Acesso em: 9 dez. 2026.
+
+\bibitem{jenkins}
+Jenkins. \textbf{Jenkins User Documentation}.
+Disponível em: \url{https://www.jenkins.io/doc/}.
+Acesso em: 9 dez. 2026.
+
+\end{thebibliography}
+
+\end{document}
