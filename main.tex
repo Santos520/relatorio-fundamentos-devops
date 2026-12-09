@@ -1,5 +1,4 @@
 
-
 \documentclass[12pt,a4paper]{article}
 
 % Pacotes
@@ -12,10 +11,13 @@
 \usepackage{listings}
 \usepackage{booktabs}
 \usepackage{hyperref}
+\usepackage{float}
+\usepackage{placeins}
 
 % Configurações
 \geometry{a4paper, margin=2.5cm}
 \onehalfspacing
+\graphicspath{{imagens/}}
 
 % Dados do relatório
 \newcommand{\instituicao}{Centro Universitário Senac}
@@ -56,12 +58,17 @@
 \newpage
 
 % Seções do relatório
-\input{01-introducao}
-\input{02-objetivos}
-\input{03-descricao-atividades}
-\input{04-resultados}
-\input{05-dificuldades-solucoes}
-\input{06-consideracoes-finais}
+\input{secoes/01-introducao}
+\input{secoes/02-objetivos}
+\input{secoes/03-descricao-atividades}
+\input{secoes/04-resultados}
+
+% Impede que imagens dos resultados avancem
+% para a seção seguinte
+\FloatBarrier
+
+\input{secoes/05-dificuldades-solucoes}
+\input{secoes/06-consideracoes-finais}
 
 % Referências
 \newpage
