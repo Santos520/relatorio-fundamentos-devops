@@ -1,10 +1,9 @@
-
 \documentclass[12pt,a4paper]{article}
 
 % Pacotes
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[brasileiro]{babel}
+\usepackage[brazil]{babel}
 \usepackage{graphicx}
 \usepackage{geometry}
 \usepackage{setspace}
@@ -13,6 +12,14 @@
 \usepackage{hyperref}
 \usepackage{float}
 \usepackage{placeins}
+
+% Configurações de idioma
+\addto\captionsbrazil{%
+    \renewcommand{\contentsname}{Sumário}
+    \renewcommand{\figurename}{Figura}
+    \renewcommand{\tablename}{Tabela}
+    \renewcommand{\refname}{Referências}
+}
 
 % Configurações
 \geometry{a4paper, margin=2.5cm}
@@ -72,7 +79,6 @@
 
 % Referências
 \newpage
-\renewcommand{\refname}{Referências}
 
 \begin{thebibliography}{9}
 \addcontentsline{toc}{section}{Referências}
