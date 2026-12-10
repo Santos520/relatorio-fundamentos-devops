@@ -1,14 +1,32 @@
+
 \section{Resultados}
 
 As atividades práticas proporcionaram o contato com ferramentas utilizadas na cultura DevOps, permitindo compreender suas funcionalidades e aplicações no desenvolvimento de software e na administração de ambientes tecnológicos.
 
 Durante as atividades, foram explorados procedimentos relacionados à virtualização, ao controle de versões, à automação de infraestrutura, à análise da qualidade de código e à integração contínua.
 
-As capturas de tela a seguir apresentam registros dos procedimentos realizados durante as atividades práticas.
+As capturas de tela a seguir apresentam registros dos procedimentos realizados durante as atividades práticas e dos arquivos de configuração disponibilizados no laboratório.
+
+% ==========================================
+% 4.1 VAGRANT
+% ==========================================
 
 \subsection{Atividades com Vagrant}
 
 Nesta atividade, foram realizados procedimentos de validação, inicialização e verificação de máquinas virtuais utilizando Vagrant e VirtualBox. Também foram realizados testes de acesso ao servidor web Apache.
+
+O Vagrant permite definir ambientes virtualizados por meio do arquivo Vagrantfile, facilitando a criação e a reprodução de ambientes de desenvolvimento.
+
+Os principais comandos relacionados à atividade são:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+vagrant validate
+vagrant up
+vagrant status
+vagrant ssh
+\end{lstlisting}
+
+O comando vagrant validate verifica a configuração do Vagrantfile. O comando vagrant up inicializa a máquina virtual, enquanto vagrant status apresenta seu estado atual. O comando vagrant ssh permite acessar o terminal da máquina virtual.
 
 \begin{figure}[H]
     \centering
@@ -31,6 +49,14 @@ Nesta atividade, foram realizados procedimentos de validação, inicialização 
     \label{fig:vagrant3}
 \end{figure}
 
+Para verificar o funcionamento do servidor web Apache, foi realizada uma requisição HTTP utilizando o comando:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+curl.exe -i http://127.0.0.1:8080/
+\end{lstlisting}
+
+O retorno HTTP 200 OK indica que a requisição foi atendida com sucesso.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{imagens/4.png}
@@ -38,11 +64,35 @@ Nesta atividade, foram realizados procedimentos de validação, inicialização 
     \label{fig:vagrant4}
 \end{figure}
 
+A utilização do Vagrant contribui para a padronização dos ambientes e reduz a necessidade de realizar configurações manuais repetitivas.
+
 \FloatBarrier
+
+% ==========================================
+% 4.2 GIT E GITHUB
+% ==========================================
 
 \subsection{Atividades com Git e GitHub}
 
 Nesta atividade, foram explorados procedimentos de controle de versões, criação de commits, gerenciamento de branches e integração de alterações em um repositório Git.
+
+O Git permite registrar o histórico de alterações de um projeto, enquanto o GitHub possibilita armazenar e compartilhar repositórios remotamente.
+
+Entre os principais comandos relacionados à atividade estão:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+git init
+git status
+git add .
+git commit -m "Descricao da alteracao"
+git branch
+git log
+git merge nome-da-branch
+\end{lstlisting}
+
+O comando git init inicializa um repositório. O git status apresenta o estado dos arquivos, enquanto git add prepara as alterações para o próximo commit.
+
+O git commit registra as alterações no histórico. O git branch permite consultar e gerenciar ramificações, o git log apresenta o histórico de commits e o git merge integra alterações entre branches.
 
 \begin{figure}[H]
     \centering
@@ -58,11 +108,60 @@ Nesta atividade, foram explorados procedimentos de controle de versões, criaç�
     \label{fig:git2}
 \end{figure}
 
+Como complemento à atividade, os arquivos deste relatório foram organizados e publicados em um repositório no GitHub.
+
+Os comandos utilizados para atualizar o repositório remoto incluem:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+git add .
+git commit -m "Atualiza relatorio"
+git push origin main
+\end{lstlisting}
+
+O repositório do relatório está disponível em:
+
+\begin{center}
+\url{https://github.com/Santos520/relatorio-fundamentos-devops}
+\end{center}
+
+O controle de versões contribui para a cultura DevOps ao permitir rastreabilidade das alterações, organização do código e colaboração entre desenvolvedores.
+
 \FloatBarrier
+
+% ==========================================
+% 4.3 ANSIBLE
+% ==========================================
 
 \subsection{Atividades com Ansible}
 
 Nesta atividade, foram realizados procedimentos de verificação da instalação do Ansible, configuração do inventário, teste de comunicação com o servidor e execução de um playbook para automatizar a configuração do ambiente.
+
+\subsubsection{Infraestrutura como Código}
+
+O Ansible é uma ferramenta de automação de infraestrutura que permite configurar servidores, instalar pacotes e gerenciar serviços de maneira centralizada.
+
+A Infraestrutura como Código (IaC) consiste em definir configurações de infraestrutura por meio de arquivos de código, permitindo padronização, reutilização e redução de erros humanos.
+
+\subsubsection{Arquitetura do ambiente}
+
+O ambiente previsto no laboratório é composto por três máquinas virtuais:
+
+\begin{itemize}
+    \item \textbf{control-node (192.168.1.2):} responsável pelo gerenciamento e execução dos comandos Ansible.
+    \item \textbf{app01 (192.168.1.3):} servidor destinado à execução de aplicações.
+    \item \textbf{db01 (192.168.1.4):} servidor destinado ao banco de dados.
+\end{itemize}
+
+O Control Node é a máquina responsável por executar as automações, enquanto os Managed Hosts são as máquinas que recebem as configurações.
+
+A comunicação com os servidores Linux utiliza o protocolo SSH, com o usuário vagrant, permitindo realizar configurações remotamente sem a instalação de agentes específicos nas máquinas gerenciadas.
+
+Exemplos de comandos de acesso remoto:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+ssh vagrant@192.168.1.3
+ssh vagrant@192.168.1.4
+\end{lstlisting}
 
 \begin{figure}[H]
     \centering
@@ -71,12 +170,44 @@ Nesta atividade, foram realizados procedimentos de verificação da instalação
     \label{fig:ansible1}
 \end{figure}
 
+\subsubsection{Configuração do inventário}
+
+O inventário identifica as máquinas que podem ser gerenciadas pelo Ansible.
+
+No arquivo hosts.ini disponibilizado no laboratório, os servidores foram organizados nos grupos de aplicação e banco de dados.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true,caption={Conteudo do arquivo hosts.ini}]
+[db]
+db01
+
+[app]
+app01
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagens/16.png}
+    \caption{Conteúdo do arquivo de inventário Ansible.}
+\end{figure}
+
+O comando abaixo permite verificar a conectividade com as máquinas definidas no inventário:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+ansible all -m ping
+\end{lstlisting}
+
+O retorno pong indica que o Ansible conseguiu estabelecer comunicação com a máquina e executar o módulo de teste.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{imagens/8.png}
     \caption{Configuração do inventário e teste de comunicação utilizando o módulo ping do Ansible.}
     \label{fig:ansible2}
 \end{figure}
+
+\subsubsection{Execução prática do playbook}
+
+Durante a atividade prática, foi executado um playbook para automatizar a configuração de um servidor web.
 
 \begin{figure}[H]
     \centering
@@ -85,6 +216,10 @@ Nesta atividade, foram realizados procedimentos de verificação da instalação
     \label{fig:ansible3}
 \end{figure}
 
+O resultado da execução apresentou tarefas concluídas sem falhas ou máquinas inacessíveis.
+
+Posteriormente, foi realizada uma requisição HTTP para verificar o funcionamento do serviço configurado.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{imagens/10.png}
@@ -92,11 +227,189 @@ Nesta atividade, foram realizados procedimentos de verificação da instalação
     \label{fig:ansible4}
 \end{figure}
 
+\subsubsection{Playbooks e arquivos YAML do laboratório}
+
+Os playbooks são arquivos escritos no formato YAML que descrevem as tarefas que devem ser executadas nos servidores.
+
+Entre os arquivos disponibilizados no laboratório estão app.yml e db.yml, destinados à configuração dos servidores de aplicação e banco de dados, respectivamente.
+
+O arquivo db.yml utiliza roles para organizar as configurações do sistema operacional e do MariaDB.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true,caption={Playbook db.yml}]
+---
+- name: Configurar servidores de banco de dados
+  hosts: db01
+  remote_user: vagrant
+  become: true
+  vars_files:
+    - ../vars/main.yml
+  roles:
+    - configuracao-default-so
+    - configuracao-mariadb
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagens/17.png}
+    \caption{Arquivo YAML destinado à configuração do servidor de banco de dados.}
+\end{figure}
+
+O playbook app.yml foi disponibilizado para automatizar a configuração da aplicação Easy Notes.
+
+Entre as tarefas definidas nesse arquivo estão:
+
+\begin{itemize}
+    \item Configuração dos hosts do laboratório;
+    \item Criação do usuário da aplicação;
+    \item Instalação do Java 21 e Maven;
+    \item Criação do diretório da aplicação;
+    \item Cópia e compilação do projeto Easy Notes;
+    \item Configuração do serviço systemd;
+    \item Liberação da porta 8080;
+    \item Inicialização do serviço Notes.
+\end{itemize}
+
+O trecho abaixo apresenta as tarefas destinadas à instalação dos pacotes Java e Maven.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true,caption={Trecho do playbook app.yml}]
+- name: Instalar Java 21
+  dnf:
+    name:
+      - java-21-openjdk
+      - java-21-openjdk-devel
+    state: present
+
+- name: Instalar Maven
+  dnf:
+    name: maven
+    state: present
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagens/18.png}
+    \caption{Trecho do playbook de configuração do servidor de aplicação.}
+\end{figure}
+
+A partir do diretório ansible do laboratório, os comandos previstos para executar esses playbooks são:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+ansible-playbook -i inventory/hosts.ini playbooks/app.yml
+ansible-playbook -i inventory/hosts.ini playbooks/db.yml
+\end{lstlisting}
+
+O parâmetro -i identifica o arquivo de inventário utilizado, enquanto o comando ansible-playbook executa as tarefas definidas no arquivo YAML.
+
+Os arquivos apresentados demonstram as possibilidades de automação disponibilizadas no laboratório. As evidências de execução apresentadas anteriormente correspondem à configuração do servidor web, não comprovando a execução integral dos playbooks Java e MariaDB.
+
+\subsubsection{Importância do Ansible no DevOps}
+
+A utilização do Ansible permite automatizar atividades que antes seriam realizadas manualmente, como instalação de pacotes, criação de usuários, configuração de serviços e gerenciamento de servidores.
+
+Essa abordagem contribui para a cultura DevOps, pois reduz erros humanos, facilita a reprodução de ambientes, melhora a padronização e torna os processos de configuração mais eficientes.
+
 \FloatBarrier
+
+% ==========================================
+% 4.4 SONARQUBE
+% ==========================================
 
 \subsection{Atividades com SonarQube}
 
 Nesta atividade, foi realizada uma análise estática de código utilizando o SonarScanner. Os resultados foram apresentados no painel do SonarQube, permitindo visualizar indicadores relacionados à qualidade do software.
+
+\subsubsection{Análise estática e qualidade de código}
+
+O SonarQube é uma ferramenta de análise estática de código que permite identificar problemas de qualidade, possíveis bugs, vulnerabilidades de segurança e dificuldades de manutenção.
+
+A análise estática consiste em avaliar o código-fonte sem necessariamente executar a aplicação, permitindo identificar problemas antes da disponibilização do software.
+
+\subsubsection{Configuração do ambiente SonarQube}
+
+O ambiente previsto no laboratório utiliza uma máquina virtual Rocky Linux 9, configurada por meio do Vagrant.
+
+A máquina possui o hostname sonarqube, endereço IP privado 192.168.1.6 e encaminhamento da porta 9000 para permitir o acesso ao painel web.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true,caption={Trecho do Vagrantfile do SonarQube}]
+config.vm.box = "generic/rocky9"
+config.vm.hostname = "sonarqube"
+
+config.vm.network "forwarded_port",
+  guest: 9000,
+  host: 9000,
+  host_ip: "127.0.0.1"
+
+config.vm.network "private_network",
+  ip: "192.168.1.6"
+
+config.vm.provision "shell", path: "provision.sh"
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagens/19.png}
+    \caption{Arquivo Vagrantfile de configuração do ambiente SonarQube disponibilizado no laboratório.}
+\end{figure}
+
+O script provision.sh disponibilizado no laboratório automatiza a instalação e configuração das seguintes ferramentas:
+
+\begin{itemize}
+    \item SonarQube 26.5.0.122743;
+    \item SonarScanner CLI 8.0.1.6346;
+    \item Java 21;
+    \item Git;
+    \item Maven 3.9.9.
+\end{itemize}
+
+O script também configura parâmetros do sistema operacional, cria um usuário específico para o SonarQube, ajusta permissões e configura um serviço systemd para gerenciamento da aplicação.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true,caption={Configuracao do SonarQube}]
+sonar.web.host=0.0.0.0
+sonar.web.port=9000
+\end{lstlisting}
+
+O acesso ao painel web está previsto por meio do navegador, utilizando o seguinte endereço:
+
+\begin{center}
+    \url{http://127.0.0.1:9000}
+\end{center}
+
+Os comandos abaixo permitem verificar o funcionamento do serviço e a instalação do SonarScanner.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+systemctl status sonar
+sonar-scanner --version
+\end{lstlisting}
+
+\subsubsection{Criação do projeto e execução da análise}
+
+Para realizar uma análise, é necessário identificar o projeto no SonarQube e configurar a autenticação do SonarScanner.
+
+O token de autenticação permite que o SonarScanner se comunique com o servidor SonarQube.
+
+Por questões de segurança, tokens reais não são incluídos nos exemplos de comandos deste relatório.
+
+O exemplo abaixo demonstra a estrutura de um comando de análise utilizando o SonarScanner.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true,caption={Exemplo de comando SonarScanner}]
+sonar-scanner \
+  -Dsonar.projectKey=nome-do-projeto \
+  -Dsonar.sources=. \
+  -Dsonar.host.url=http://localhost:9000 \
+  -Dsonar.token=TOKEN_OCULTADO
+\end{lstlisting}
+
+Em projetos Java, também pode ser necessário compilar a aplicação antes da análise.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+mvn clean package
+\end{lstlisting}
+
+O parâmetro abaixo identifica o diretório que contém as classes compiladas da aplicação.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+-Dsonar.java.binaries=target/classes
+\end{lstlisting}
 
 \begin{figure}[H]
     \centering
@@ -105,6 +418,10 @@ Nesta atividade, foi realizada uma análise estática de código utilizando o So
     \label{fig:sonar1}
 \end{figure}
 
+\subsubsection{Resultados da análise}
+
+Conforme apresentado nas evidências práticas, a análise foi concluída com sucesso e o projeto apresentou aprovação no Quality Gate.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{imagens/12.png}
@@ -112,11 +429,264 @@ Nesta atividade, foi realizada uma análise estática de código utilizando o So
     \label{fig:sonar2}
 \end{figure}
 
+\begin{table}[H]
+    \centering
+    \caption{Indicadores da análise do SonarQube.}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Indicador} & \textbf{Resultado} \\
+        \midrule
+        Quality Gate & Aprovado \\
+        Problemas identificados & 2 \\
+        Duplicação de código & 0\% \\
+        Cobertura de testes & 0\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+O Quality Gate representa um conjunto de critérios utilizados para avaliar se o código atende aos padrões de qualidade definidos para o projeto.
+
+A duplicação de 0\% indica que a ferramenta não identificou trechos duplicados segundo seus critérios de análise.
+
+A cobertura de 0\% indica que não foi registrada cobertura de testes automatizados, representando uma oportunidade de melhoria.
+
+Apesar da aprovação no Quality Gate, foram identificados dois problemas. A aprovação não significa que o código esteja livre de todos os problemas.
+
+\subsubsection{Importância do SonarQube no DevOps}
+
+O SonarQube contribui para a cultura DevOps ao permitir a identificação antecipada de problemas de qualidade e segurança no código-fonte.
+
+Sua integração com ferramentas de integração contínua, como o Jenkins, possibilita automatizar as análises durante o desenvolvimento.
+
+Dessa forma, é possível identificar problemas antes do deploy, reduzir retrabalho, melhorar a manutenção do software e aumentar a confiabilidade das aplicações.
+
 \FloatBarrier
+
+% ==========================================
+% 4.5 JENKINS
+% ==========================================
 
 \subsection{Atividades com Jenkins}
 
 Nesta atividade, foi executado um pipeline de integração contínua utilizando Jenkins. O processo envolveu etapas de construção, teste e arquivamento de artefatos, demonstrando a aplicação da automação em processos de desenvolvimento.
+
+\subsubsection{Integração Contínua e Entrega Contínua}
+
+O Jenkins é uma ferramenta de automação utilizada para organizar e executar processos relacionados ao desenvolvimento, teste e disponibilização de software.
+
+CI/CD representa um conjunto de práticas que permitem automatizar etapas do ciclo de desenvolvimento.
+
+\begin{itemize}
+    \item \textbf{Integração Contínua (CI):} consiste em integrar alterações de código frequentemente, utilizando processos automatizados de construção e testes.
+
+    \item \textbf{Entrega Contínua:} consiste em manter a aplicação preparada para implantação, podendo exigir aprovação manual para disponibilização em produção.
+
+    \item \textbf{Deploy Contínuo:} consiste em disponibilizar automaticamente em produção as alterações que atendem aos critérios estabelecidos.
+\end{itemize}
+
+\subsubsection{Instalação e configuração do ambiente}
+
+O ambiente Jenkins disponibilizado no laboratório foi estruturado utilizando Vagrant e Rocky Linux 9.
+
+O arquivo Vagrantfile define o hostname da máquina virtual, o endereço IP privado, o encaminhamento de portas e o script responsável pelo provisionamento do ambiente.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+config.vm.box = "generic/rocky9"
+config.vm.hostname = "jenkins"
+
+config.vm.network "forwarded_port",
+  guest: 8080,
+  host: 8090,
+  host_ip: "127.0.0.1"
+
+config.vm.network "private_network",
+  ip: "192.168.1.7"
+
+config.vm.provision "shell", path: "provision.sh"
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagens/20.png}
+    \caption{Arquivo Vagrantfile de configuração do ambiente Jenkins.}
+    \label{fig:jenkins-vagrant}
+\end{figure}
+
+A porta 8090 foi definida no arquivo de configuração para evitar conflitos com outros serviços que utilizam a porta 8080 no sistema hospedeiro.
+
+O acesso ao painel web está previsto pelo seguinte endereço:
+
+\begin{center}
+    \url{http://localhost:8090}
+\end{center}
+
+O script provision.sh disponibilizado no laboratório prevê a instalação e configuração das seguintes tecnologias:
+
+\begin{itemize}
+    \item Jenkins;
+    \item Java 21;
+    \item Maven 3.9.9;
+    \item Git;
+    \item Node.js;
+    \item Docker;
+    \item Docker Compose.
+\end{itemize}
+
+O provisionamento também prevê a configuração do firewall, a inicialização dos serviços e a geração de uma chave SSH para comunicação com outros servidores.
+
+Entre os comandos presentes no script estão:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+sudo dnf install -y jenkins
+sudo systemctl daemon-reload
+sudo systemctl enable --now jenkins
+sudo systemctl enable --now docker
+sudo systemctl status jenkins --no-pager
+\end{lstlisting}
+
+Esses comandos são responsáveis pela instalação, inicialização e verificação dos serviços.
+
+Por questões de segurança, senhas administrativas, tokens de autenticação e chaves privadas não são apresentados neste relatório.
+
+\subsubsection{Primeiro job do Jenkins}
+
+O primeiro job disponibilizado no laboratório utiliza o formato Freestyle Project.
+
+Esse tipo de job permite executar comandos diretamente no sistema operacional por meio de scripts Shell.
+
+O objetivo do primeiro job é apresentar informações sobre o ambiente de execução, permitindo verificar a disponibilidade das ferramentas instaladas.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+hostname
+whoami
+cat /etc/os-release
+java -version
+git --version
+node --version
+date
+\end{lstlisting}
+
+Esses comandos apresentam informações sobre o servidor, usuário, sistema operacional, versões das ferramentas e horário de execução.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagens/21.png}
+    \caption{Script Shell disponibilizado para configuração do primeiro job Jenkins.}
+    \label{fig:jenkins-primeiro-job}
+\end{figure}
+
+Para configurar esse tipo de job, deve-se criar um novo projeto no Jenkins, selecionar Freestyle Project e adicionar uma etapa Execute shell contendo o script.
+
+\subsubsection{Segundo job do Jenkins}
+
+O segundo job disponibilizado no laboratório utiliza o formato Pipeline, com código escrito em Groovy.
+
+O pipeline apresenta quatro etapas:
+
+\begin{itemize}
+    \item \textbf{Preparação:} apresenta informações iniciais do ambiente.
+    \item \textbf{Build:} verifica a versão do Node.js.
+    \item \textbf{Test:} apresenta uma mensagem representando a etapa de testes.
+    \item \textbf{Deploy:} simula a publicação da aplicação.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagens/22.png}
+    \caption{Código Groovy disponibilizado para configuração do segundo job Jenkins.}
+    \label{fig:jenkins-segundo-job}
+\end{figure}
+
+Esse pipeline possui finalidade didática, demonstrando a organização de etapas automatizadas. As etapas de testes e publicação são representadas por mensagens, não correspondendo à execução de testes reais ou à implantação de uma aplicação.
+
+\subsubsection{Integração entre GitHub, Jenkins e SonarQube}
+
+O laboratório também disponibiliza um Jenkinsfile destinado à integração das ferramentas utilizadas ao longo das atividades.
+
+O Jenkinsfile é um arquivo que descreve as etapas de um pipeline como código, permitindo que sua configuração seja armazenada e versionada juntamente com o projeto.
+
+O arquivo disponibilizado foi desenvolvido para o projeto Easy Notes Java e apresenta cinco etapas principais.
+
+\begin{table}[H]
+    \centering
+    \caption{Etapas do pipeline integrado.}
+    \begin{tabular}{lp{8cm}}
+        \toprule
+        \textbf{Etapa} & \textbf{Finalidade} \\
+        \midrule
+        Checkout & Obter o código-fonte do GitHub. \\
+        Build & Compilar a aplicação utilizando Maven. \\
+        Test & Executar os testes automatizados. \\
+        SonarQube & Realizar a análise estática de código. \\
+        Deploy & Arquivar o arquivo JAR gerado. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagens/23.png}
+    \caption{Primeira parte do Jenkinsfile de integração das ferramentas DevOps.}
+    \label{fig:jenkinsfile1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagens/24.png}
+    \caption{Segunda parte do Jenkinsfile, incluindo análise de qualidade e arquivamento de artefatos.}
+    \label{fig:jenkinsfile2}
+\end{figure}
+
+Na etapa Checkout, o Jenkins obtém o código-fonte do repositório configurado no job.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+checkout scm
+sh 'git log --oneline -5'
+\end{lstlisting}
+
+Na etapa Build, o Maven realiza a compilação e o empacotamento da aplicação.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+mvn -B -DskipTests clean package
+\end{lstlisting}
+
+Na etapa Test, são executados os testes automatizados do projeto.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+mvn -B test
+\end{lstlisting}
+
+A etapa SonarQube utiliza o plugin Maven para realizar a análise estática de código.
+
+O endereço do servidor SonarQube definido no Jenkinsfile é:
+
+\begin{center}
+    \url{http://192.168.1.6:9000}
+\end{center}
+
+O token de autenticação é obtido por meio do gerenciamento de credenciais do Jenkins, utilizando o identificador sonar-token, sem necessidade de armazenar o valor da credencial diretamente no código-fonte.
+
+Na última etapa, denominada Deploy, o arquivo JAR produzido durante a compilação é armazenado como artefato do pipeline.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+archiveArtifacts artifacts: 'target/*.jar',
+                 fingerprint: true
+\end{lstlisting}
+
+Embora essa etapa seja denominada Deploy, o código apresentado realiza o arquivamento do artefato, não a implantação efetiva da aplicação em um servidor de produção.
+
+O Docker também está previsto no provisionamento do ambiente e pode ser utilizado em futuras etapas de empacotamento e implantação de aplicações.
+
+Os códigos apresentados nesta seção correspondem aos arquivos disponibilizados no laboratório. As evidências práticas apresentadas na seção seguinte demonstram a execução de um pipeline e a geração de um artefato, mas não comprovam a execução integral do pipeline integrado com Maven e SonarQube.
+
+\FloatBarrier
+
+
+\subsubsection{Execução do pipeline}
+
+Um job representa uma tarefa configurada no Jenkins. Um pipeline permite organizar diferentes etapas de automação, conhecidas como stages.
+
+As evidências abaixo apresentam a execução do pipeline realizado durante a atividade prática.
 
 \begin{figure}[H]
     \centering
@@ -138,5 +708,15 @@ Nesta atividade, foi executado um pipeline de integração contínua utilizando 
     \caption{Artefato resultado.txt gerado e disponibilizado pelo Jenkins.}
     \label{fig:jenkins3}
 \end{figure}
+
+O resultado da execução demonstrou o funcionamento do pipeline e a geração de um artefato, permitindo consultar os resultados produzidos durante o processo.
+
+\subsubsection{Importância do Jenkins no DevOps}
+
+O Jenkins permite automatizar atividades que, quando realizadas manualmente, podem consumir tempo e apresentar erros.
+
+A ferramenta pode ser integrada ao Git para obter o código-fonte, ao SonarQube para realizar análises de qualidade e a outras tecnologias utilizadas na construção e implantação de aplicações.
+
+Essas possibilidades de integração contribuem para tornar o desenvolvimento de software mais organizado, padronizado e eficiente.
 
 \FloatBarrier

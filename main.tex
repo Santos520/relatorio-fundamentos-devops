@@ -1,3 +1,4 @@
+
 \documentclass[12pt,a4paper]{article}
 
 % Pacotes
@@ -19,12 +20,28 @@
     \renewcommand{\figurename}{Figura}
     \renewcommand{\tablename}{Tabela}
     \renewcommand{\refname}{Referências}
+    \renewcommand{\lstlistingname}{Código}
 }
 
-% Configurações
+% Configurações gerais
 \geometry{a4paper, margin=2.5cm}
 \onehalfspacing
 \graphicspath{{imagens/}}
+
+% Configurações dos blocos de código
+\lstset{
+    basicstyle=\ttfamily\small,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=false,
+    tabsize=4,
+    captionpos=t,
+    frame=single,
+    aboveskip=10pt,
+    belowskip=10pt
+}
 
 % Dados do relatório
 \newcommand{\instituicao}{Centro Universitário Senac}
